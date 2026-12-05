@@ -1,0 +1,59 @@
+{
+  "sessions": {
+    "default_gap_hours": 4,
+    "preset_gap_hours": [2, 4, 6, 12]
+  },
+  "time_analysis": {
+    "periods": {
+      "morning": { "start_hour": 6, "end_hour": 11, "label": "Утро (06:00–11:59)" },
+      "day": { "start_hour": 12, "end_hour": 17, "label": "День (12:00–17:59)" },
+      "evening": { "start_hour": 18, "end_hour": 23, "label": "Вечер (18:00–23:59)" },
+      "night": { "start_hour": 0, "end_hour": 5, "label": "Ночь (00:00–05:59)" }
+    },
+    "timezone_offset_minutes": null
+  },
+  "text_analysis": {
+    "top_words_limit": 50,
+    "top_ngrams_limit": 30,
+    "top_emojis_limit": 25,
+    "min_word_length": 2,
+    "use_lemmatization": true,
+    "remove_stopwords": true,
+    "languages": ["ru", "uk", "en"]
+  },
+  "bright_moments": {
+    "window_minutes": 30,
+    "session_gap_hours": 4,
+    "z_score_threshold": 2.2,
+    "min_long_message_chars": 350,
+    "long_message_z_threshold": 2.5,
+    "fast_reply_threshold_sec": 20,
+    "min_fast_reply_streak": 6,
+    "pause_rekindle_hours": 72,
+    "min_emoji_burst": 5,
+    "min_exclamation_burst": 4,
+    "caps_ratio_threshold": 0.65,
+    "min_caps_length": 10,
+    "context_window_messages": 6,
+    "top_n": 40,
+    "merge_overlap_minutes": 20,
+    "tfidf_grouping": "week",
+    "tfidf_top_terms_per_period": 8,
+    "sentiment_window_messages": 8,
+    "sentiment_threshold": 0.35,
+    "signal_weights": {
+      "activity_spike": 1.0,
+      "fast_replies": 0.85,
+      "rekindle_after_pause": 0.9,
+      "long_message": 0.75,
+      "expressive_punctuation": 0.65,
+      "tfidf_uniqueness": 0.8,
+      "sentiment_peak": 0.9
+    },
+    "correlation_dampening": 0.7
+  },
+  "performance": {
+    "import_batch_size": 2000,
+    "explorer_default_page_size": 100
+  }
+}
