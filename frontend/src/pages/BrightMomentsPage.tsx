@@ -16,7 +16,7 @@ import type { BrightMomentItem, BrightMomentsReport } from "@/types/analytics";
 import { formatDateTime } from "@/utils/format";
 
 export const BrightMomentsPage: React.FC = () => {
-  const { activeChatId, activeChat, jumpToMessage } = useAppStore();
+  const { activeChatId, activeChat, jumpToMessage, language, t } = useAppStore();
   const [report, setReport] = useState<BrightMomentsReport | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -75,7 +75,7 @@ export const BrightMomentsPage: React.FC = () => {
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            Яркие моменты ({report?.moments.length ?? 0})
+            {t.brightMoments.tabMoments} ({report?.moments.length ?? 0})
           </button>
           <button
             onClick={() => setTab("tfidf")}
@@ -85,7 +85,7 @@ export const BrightMomentsPage: React.FC = () => {
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            TF-IDF по периодам ({report?.tfidf_periods.length ?? 0})
+            {t.brightMoments.tabTfidf} ({report?.tfidf_periods.length ?? 0})
           </button>
           <button
             onClick={() => setTab("phrases")}
@@ -95,14 +95,14 @@ export const BrightMomentsPage: React.FC = () => {
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
-            Повторяющиеся фразы ({report?.recurring_phrases.length ?? 0})
+            {t.brightMoments.tabPhrases} ({report?.recurring_phrases.length ?? 0})
           </button>
         </div>
 
         {report && (
           <div className="flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] text-[var(--text-muted)]">
             <Info className="h-3.5 w-3.5 shrink-0 text-[var(--accent-soft)]" />
-            <span>{report.disclaimer}</span>
+            <span>{t.brightMoments.disclaimer}</span>
           </div>
         )}
       </div>
@@ -110,22 +110,26 @@ export const BrightMomentsPage: React.FC = () => {
       {tab === "moments" && (
         <>
           {/* Filter Bar */}
-          <BentoCard title="Фильтры и сортировка" icon={<Filter className="h-4 w-4" />}>
+          <BentoCard title={t.brightMoments.filtersTitle} icon={<Filter className="h-4 w-4" />}>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
               >
-                <option value="">Все типы событий</option>
-                <option value="Composite Highlight">Комбинированный сигнал</option>
-                <option value="Activity Spike">Всплеск активности</option>
-                <option value="Fast Exchange">Быстрые ответы</option>
-                <option value="Rekindle">Возобновление после паузы</option>
-                <option value="Long Message">Длинное сообщение</option>
-                <option value="Expressive">Экспрессия / Эмодзи</option>
-                <option value="Emotional Peak">Эмоциональный пик</option>
-                <option value="Unique Vocabulary">Уникальная лексика (TF-IDF)</option>
+                <option value="">{t.brightMoments.allTypes}</option>
+                <option value="Composite Highlight">
+                  {t.brightMoments.types["Composite Highlight"]}
+                </option>
+                <option value="Activity Spike">{t.brightMoments.types["Activity Spike"]}</option>
+                <option value="Fast Exchange">{t.brightMoments.types["Fast Exchange"]}</option>
+                <option value="Rekindle">{t.brightMoments.types.Rekindle}</option>
+                <option value="Long Message">{t.brightMoments.types["Long Message"]}</option>
+                <option value="Expressive">{t.brightMoments.types.Expressive}</option>
+                <option value="Emotional Peak">{t.brightMoments.types["Emotional Peak"]}</option>
+                <option value="Unique Vocabulary">
+                  {t.brightMoments.types["Unique Vocabulary"]}
+                </option>
               </select>
 
               <select
@@ -133,12 +137,16 @@ export const BrightMomentsPage: React.FC = () => {
                 onChange={(e) => setEmotionalCategory(e.target.value)}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
               >
-                <option value="">Любая тональность</option>
-                <option value="Positive Peak">Positive Peak</option>
-                <option value="Negative Peak">Negative Peak</option>
-                <option value="Excitement">Excitement</option>
-                <option value="Tension">Tension</option>
-                <option value="Humor">Humor</option>
+                <option value="">{t.brightMoments.anySentiment}</option>
+                <option value="Positive Peak">
+                  {t.brightMoments.emotionalTypes["Positive Peak"]}
+                </option>
+                <option value="Negative Peak">
+                  {t.brightMoments.emotionalTypes["Negative Peak"]}
+                </option>
+                <option value="Excitement">{t.brightMoments.emotionalTypes.Excitement}</option>
+                <option value="Tension">{t.brightMoments.emotionalTypes.Tension}</option>
+                <option value="Humor">{t.brightMoments.emotionalTypes.Humor}</option>
               </select>
 
               <select
@@ -146,7 +154,7 @@ export const BrightMomentsPage: React.FC = () => {
                 onChange={(e) => setParticipant(e.target.value)}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
               >
-                <option value="">Все участники</option>
+                <option value="">{t.brightMoments.allParticipants}</option>
                 {activeChat?.participants.map((p) => (
                   <option key={p.sender_id} value={p.sender_name}>
                     {p.sender_name}
@@ -159,14 +167,14 @@ export const BrightMomentsPage: React.FC = () => {
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
-                title="Дата с"
+                title={t.brightMoments.dateFromTitle}
               />
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
-                title="Дата по"
+                title={t.brightMoments.dateToTitle}
               />
 
               <div className="flex items-center gap-2">
@@ -175,14 +183,16 @@ export const BrightMomentsPage: React.FC = () => {
                   onChange={(e) => setSortBy(e.target.value as "score" | "date")}
                   className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-2 text-xs"
                 >
-                  <option value="score">Сначала яркие (Score)</option>
-                  <option value="date">Сначала новые (Дата)</option>
+                  <option value="score">{t.brightMoments.sortScore}</option>
+                  <option value="date">{t.brightMoments.sortDate}</option>
                 </select>
               </div>
             </div>
 
             <div className="mt-3 flex items-center gap-3 text-xs text-[var(--text-secondary)]">
-              <span>Мин. Score: {minScore}</span>
+              <span>
+                {t.brightMoments.minScore} {minScore}
+              </span>
               <input
                 type="range"
                 min={0}
@@ -204,7 +214,7 @@ export const BrightMomentsPage: React.FC = () => {
                   }}
                   className="text-[var(--accent-soft)] hover:underline"
                 >
-                  Сбросить фильтры
+                  {t.brightMoments.resetFilters}
                 </button>
               )}
             </div>
@@ -222,11 +232,12 @@ export const BrightMomentsPage: React.FC = () => {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="rounded-md bg-[var(--accent-tint)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-soft)]">
-                        {m.category}
+                        {t.brightMoments.types[m.category] ?? m.category}
                       </span>
                       {m.emotional_category && (
                         <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
-                          {m.emotional_category}
+                          {t.brightMoments.emotionalTypes[m.emotional_category] ??
+                            m.emotional_category}
                         </span>
                       )}
                     </div>
@@ -236,14 +247,16 @@ export const BrightMomentsPage: React.FC = () => {
                   </div>
 
                   <div className="shrink-0 rounded-xl bg-[var(--accent-primary)] px-2.5 py-1 text-center text-white">
-                    <div className="text-[9px] uppercase opacity-80">Score</div>
+                    <div className="text-[9px] uppercase opacity-80">
+                      {t.brightMoments.scoreLabel}
+                    </div>
                     <div className="font-mono text-sm font-bold leading-none">{m.score}</div>
                   </div>
                 </div>
 
                 <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
                   <Calendar className="h-3.5 w-3.5" />
-                  <span>{formatDateTime(m.start_iso)}</span>
+                  <span>{formatDateTime(m.start_iso, language)}</span>
                   <span>·</span>
                   <span className="truncate">{m.participants.join(", ")}</span>
                 </div>
@@ -273,7 +286,7 @@ export const BrightMomentsPage: React.FC = () => {
                           {pm.sender_name}:{" "}
                         </span>
                         <span className="text-[var(--text-secondary)]">
-                          {pm.text || `[${pm.media_type ?? "медиа"}]`}
+                          {pm.text || `[${pm.media_type ?? t.brightMoments.mediaFallback}]`}
                         </span>
                       </div>
                     ))}
@@ -286,7 +299,7 @@ export const BrightMomentsPage: React.FC = () => {
           {report && report.moments.length === 0 && (
             <BentoCard>
               <div className="py-10 text-center text-sm text-[var(--text-muted)]">
-                По выбранным фильтрам яркие моменты не найдены. Попробуйте снизить порог Score или сбросить фильтры.
+                {t.brightMoments.emptyFiltered}
               </div>
             </BentoCard>
           )}
@@ -298,18 +311,18 @@ export const BrightMomentsPage: React.FC = () => {
           {report?.tfidf_periods.map((p) => (
             <BentoCard
               key={p.period}
-              title={`Период: ${p.period}`}
+              title={`${t.brightMoments.periodPrefix} ${p.period}`}
               icon={<Tag className="h-4 w-4" />}
             >
               <div className="flex flex-wrap gap-1.5">
-                {p.terms.map((t) => (
+                {p.terms.map((termItem) => (
                   <span
-                    key={t.term}
+                    key={termItem.term}
                     className="rounded-lg border border-[var(--border-accent)] bg-[var(--accent-tint)] px-2.5 py-1 text-xs text-[var(--accent-soft)]"
                   >
-                    {t.term}{" "}
+                    {termItem.term}{" "}
                     <span className="font-mono text-[10px] opacity-75">
-                      {t.score.toFixed(2)}
+                      {termItem.score.toFixed(2)}
                     </span>
                   </span>
                 ))}
@@ -321,8 +334,8 @@ export const BrightMomentsPage: React.FC = () => {
 
       {tab === "phrases" && (
         <BentoCard
-          title="Повторяющиеся фразы и потенциальные локальные мемы"
-          subtitle="Повторяемость сама по себе не доказывает наличие шутки; учитывается охват участников"
+          title={t.brightMoments.phrasesTitle}
+          subtitle={t.brightMoments.phrasesSub}
           icon={<Repeat className="h-4 w-4" />}
         >
           <div className="space-y-2.5">
@@ -338,10 +351,10 @@ export const BrightMomentsPage: React.FC = () => {
                     </span>
                     <span className="rounded bg-[var(--accent-tint)] px-2 py-0.5 text-[10px] text-[var(--accent-soft)]">
                       {rp.scope === "shared_both"
-                        ? "Общая фраза"
+                        ? t.brightMoments.scopeShared
                         : rp.scope === "single_participant"
-                        ? "Характерно для 1 участника"
-                        : "Групповой паттерн"}
+                        ? t.brightMoments.scopeSingle
+                        : t.brightMoments.scopeGroup}
                     </span>
                   </div>
                   <div className="mt-1 text-[11px] text-[var(--text-muted)]">{rp.note}</div>
@@ -370,21 +383,23 @@ export const BrightMomentsPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[var(--accent-soft)]" />
                   <span className="text-xs font-semibold text-[var(--accent-soft)]">
-                    {selected.category}
+                    {t.brightMoments.types[selected.category] ?? selected.category}
                   </span>
                   {selected.emotional_category && (
                     <span className="rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
-                      {selected.emotional_category}
+                      {t.brightMoments.emotionalTypes[selected.emotional_category] ??
+                        selected.emotional_category}
                     </span>
                   )}
                   <span className="rounded bg-[var(--accent-primary)] px-2 py-0.5 font-mono text-[11px] font-bold text-white">
-                    Score {selected.score}
+                    {t.brightMoments.scoreLabel} {selected.score}
                   </span>
                 </div>
                 <h2 className="mt-1.5 text-lg font-bold">{selected.title}</h2>
                 <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {formatDateTime(selected.start_iso)} — {formatDateTime(selected.end_iso)} ·
-                  Участники: {selected.participants.join(", ")}
+                  {formatDateTime(selected.start_iso, language)} —{" "}
+                  {formatDateTime(selected.end_iso, language)} ·{" "}
+                  {t.brightMoments.participantsPrefix} {selected.participants.join(", ")}
                 </div>
               </div>
               <button
@@ -399,7 +414,7 @@ export const BrightMomentsPage: React.FC = () => {
               {/* Signals breakdown */}
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
                 <div className="text-xs font-semibold text-[var(--text-primary)]">
-                  Сработавшие показатели и расчёт Score
+                  {t.brightMoments.signalsTitle}
                 </div>
                 <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   {selected.score_explanation}
@@ -413,7 +428,8 @@ export const BrightMomentsPage: React.FC = () => {
                       <div className="flex items-center justify-between font-medium">
                         <span className="text-[var(--accent-soft)]">{tm.label}</span>
                         <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                          raw={tm.raw_value} · norm={tm.normalized_score} · вес={tm.weight}
+                          raw={tm.raw_value} · norm={tm.normalized_score} ·{" "}
+                          {t.brightMoments.weightLabel}={tm.weight}
                         </span>
                       </div>
                       <div className="mt-1 text-[var(--text-secondary)]">{tm.explanation}</div>
@@ -425,7 +441,7 @@ export const BrightMomentsPage: React.FC = () => {
               {/* Context before + Event + Context after */}
               <div className="space-y-2">
                 <div className="text-xs font-semibold text-[var(--text-primary)]">
-                  Контекст переписки (до, событие и после)
+                  {t.brightMoments.contextTitle}
                 </div>
 
                 {[...selected.context_before, ...selected.preview_messages, ...selected.context_after].map(
@@ -443,16 +459,16 @@ export const BrightMomentsPage: React.FC = () => {
                           {msg.sender_name}
                           {msg.is_event_message && (
                             <span className="ml-2 rounded bg-[var(--accent-primary)] px-1.5 py-0.5 text-[9px] text-white">
-                              Событие
+                              {t.brightMoments.eventBadge}
                             </span>
                           )}
                         </span>
                         <span className="font-mono text-[var(--text-muted)]">
-                          {formatDateTime(msg.timestamp_iso)}
+                          {formatDateTime(msg.timestamp_iso, language)}
                         </span>
                       </div>
                       <div className="mt-1 whitespace-pre-wrap text-[var(--text-secondary)]">
-                        {msg.text || `[${msg.media_type ?? "вложение"}]`}
+                        {msg.text || `[${msg.media_type ?? t.brightMoments.attachmentFallback}]`}
                       </div>
                     </div>
                   )
@@ -465,7 +481,7 @@ export const BrightMomentsPage: React.FC = () => {
                 onClick={() => setSelected(null)}
                 className="rounded-xl border border-[var(--border-subtle)] px-4 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
               >
-                Закрыть
+                {t.brightMoments.close}
               </button>
               <button
                 onClick={() => {
@@ -480,7 +496,7 @@ export const BrightMomentsPage: React.FC = () => {
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
               >
-                <span>Перейти к исходному сообщению</span>
+                <span>{t.brightMoments.jumpToSource}</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </button>
             </div>

@@ -71,13 +71,9 @@ export const SettingsPage: React.FC = () => {
       >
         <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
           <span className="rounded-lg bg-[var(--accent-tint)] px-2.5 py-1 font-medium text-[var(--accent-soft)]">
-            {language === "ru" ? "RU · Русский" : "EN · English"}
+            {t.settings.langBadge}
           </span>
-          <span>
-            {language === "ru"
-              ? "Переключает язык навигации, карточек, графиков, дат и фильтров без перезагрузки."
-              : "Switches navigation, cards, charts, date formatting, and filters immediately without reload."}
-          </span>
+          <span>{t.settings.langHint}</span>
         </div>
       </BentoCard>
 
