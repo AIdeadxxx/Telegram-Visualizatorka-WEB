@@ -234,7 +234,7 @@ export const OverviewPage: React.FC = () => {
           title={t.overview.sessionsTitle}
           value={formatNumber(sess.total_sessions, language)}
           icon={<Clock3 className="h-4 w-4" />}
-          badgeText="Local"
+          badgeText={t.overview.localBadge}
           badgeTone="purple"
           subtext={`${t.overview.avgDurationPrefix} ${formatDuration(sess.avg_duration_seconds, language)}`}
           onClick={() => setActiveSection("sessions")}
@@ -256,7 +256,7 @@ export const OverviewPage: React.FC = () => {
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              Daily
+              {t.overview.dailyBtn}
             </button>
             <button
               onClick={() => setTimeframe("monthly")}
@@ -266,7 +266,7 @@ export const OverviewPage: React.FC = () => {
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
-              Monthly
+              {t.overview.monthlyBtn}
             </button>
           </div>
         }
@@ -428,7 +428,7 @@ export const OverviewPage: React.FC = () => {
                     {m.title}
                   </span>
                   <span className="shrink-0 rounded-md bg-[var(--accent-tint)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--accent-soft)]">
-                    Score {m.score}
+                    {t.overview.scoreLabel} {m.score}
                   </span>
                 </div>
                 <p className="mt-1 line-clamp-2 text-[11px] text-[var(--text-secondary)]">

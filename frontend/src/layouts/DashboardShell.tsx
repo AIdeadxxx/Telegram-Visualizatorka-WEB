@@ -23,20 +23,19 @@ import { cn, formatNumber } from "@/utils/format";
 
 interface NavItem {
   id: NavSection;
-  label: string;
   icon: React.ReactNode;
   group: "ANALYTICS" | "DISCOVERY" | "SYSTEM";
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "overview", label: "Overview", icon: <LayoutDashboard className="h-4 w-4" />, group: "ANALYTICS" },
-  { id: "statistics", label: "Statistics", icon: <BarChart3 className="h-4 w-4" />, group: "ANALYTICS" },
-  { id: "activity", label: "Activity & Timeline", icon: <CalendarClock className="h-4 w-4" />, group: "ANALYTICS" },
-  { id: "sessions", label: "Conversation Sessions", icon: <Clock3 className="h-4 w-4" />, group: "ANALYTICS" },
-  { id: "words", label: "Words & Phrases", icon: <WholeWord className="h-4 w-4" />, group: "ANALYTICS" },
-  { id: "bright-moments", label: "Bright Moments", icon: <Sparkles className="h-4 w-4" />, group: "DISCOVERY" },
-  { id: "explorer", label: "Message Explorer", icon: <MessageSquareText className="h-4 w-4" />, group: "DISCOVERY" },
-  { id: "settings", label: "Settings", icon: <Settings className="h-4 w-4" />, group: "SYSTEM" },
+  { id: "overview", icon: <LayoutDashboard className="h-4 w-4" />, group: "ANALYTICS" },
+  { id: "statistics", icon: <BarChart3 className="h-4 w-4" />, group: "ANALYTICS" },
+  { id: "activity", icon: <CalendarClock className="h-4 w-4" />, group: "ANALYTICS" },
+  { id: "sessions", icon: <Clock3 className="h-4 w-4" />, group: "ANALYTICS" },
+  { id: "words", icon: <WholeWord className="h-4 w-4" />, group: "ANALYTICS" },
+  { id: "bright-moments", icon: <Sparkles className="h-4 w-4" />, group: "DISCOVERY" },
+  { id: "explorer", icon: <MessageSquareText className="h-4 w-4" />, group: "DISCOVERY" },
+  { id: "settings", icon: <Settings className="h-4 w-4" />, group: "SYSTEM" },
 ];
 
 interface DashboardShellProps {
@@ -92,7 +91,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
     await refreshChats();
   };
 
-  const activeNav = NAV_ITEMS.find((i) => i.id === activeSection);
+  const activeNavLabel = t.shell.nav[activeSection];
 
   return (
     <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -145,11 +144,12 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
               <div className="space-y-1">
                 {NAV_ITEMS.filter((item) => item.group === grp).map((item) => {
                   const isActive = activeSection === item.id;
+                  const label = t.shell.nav[item.id];
                   return (
                     <button
                       key={item.id}
                       onClick={() => setActiveSection(item.id)}
-                      title={collapsed ? item.label : undefined}
+                      title={collapsed ? label : undefined}
                       className={cn(
                         "flex w-full items-center justify-between rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors",
                         isActive
@@ -159,7 +159,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
                     >
                       <span className="flex items-center gap-2.5 truncate">
                         {item.icon}
-                        {!collapsed && <span className="truncate">{item.label}</span>}
+                        {!collapsed && <span className="truncate">{label}</span>}
                       </span>
                       {!collapsed &&
                         item.id === "bright-moments" &&
@@ -248,14 +248,14 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 px-6 backdrop-blur-sm">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
-              <span>Chats</span>
+              <span>{t.shell.chatsBreadcrumb}</span>
               <span>›</span>
               <span className="truncate max-w-[200px] text-[var(--text-secondary)]">
                 {activeChat ? activeChat.name : t.shell.notSelected}
               </span>
               <span>›</span>
               <span className="font-medium text-[var(--text-primary)]">
-                {activeNav?.label}
+                {activeNavLabel}
               </span>
             </div>
           </div>
